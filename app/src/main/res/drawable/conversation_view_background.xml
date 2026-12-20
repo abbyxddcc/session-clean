@@ -1,9 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Glass redesign: frosted card for a conversation in the home list -->
 <ripple
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="?android:colorControlHighlight">
+    android:color="@color/glass_ripple">
+
+    <item android:id="@android:id/mask">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/glass_card_radius" />
+            <solid android:color="@android:color/white" />
+        </shape>
+    </item>
 
     <item>
-        <color android:color="?colorPrimary" />
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/glass_card_radius" />
+            <solid android:color="?glassFill" />
+            <stroke
+                android:width="@dimen/glass_stroke_width"
+                android:color="?glassStroke" />
+        </shape>
     </item>
 </ripple>

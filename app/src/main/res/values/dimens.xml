@@ -58,7 +58,7 @@
     <dimen name="album_3_cell_size_small">69dp</dimen>
     <dimen name="album_5_cell_size_small">69dp</dimen>
 
-    <dimen name="message_corner_radius">18dp</dimen>
+    <dimen name="message_corner_radius">20dp</dimen>
     <dimen name="message_corner_collapse_radius">4dp</dimen>
     <dimen name="media_bubble_default_dimens">210dp</dimen>
     <dimen name="media_bubble_min_width">150dp</dimen>
@@ -88,4 +88,11 @@
     <dimen name="radial_size">34dp</dimen>
     <dimen name="small_radial_size">26dp</dimen>
 
+
+    <!-- Glass redesign -->
+    <dimen name="glass_card_radius">22dp</dimen>
+    <dimen name="glass_bar_radius">26dp</dimen>
+    <dimen name="glass_screen_margin">12dp</dimen>
+    <dimen name="glass_card_gap">4dp</dimen>
+    <dimen name="glass_stroke_width">1dp</dimen>
 </resources>

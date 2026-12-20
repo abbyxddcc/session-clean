@@ -261,4 +261,10 @@
         <item name="android:background">?backgroundSecondary</item>
     </style>
 
+
+    <!-- Glass redesign: soft squircle for the new conversation button -->
+    <style name="ShapeAppearance.Session.Glass.Fab" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">22dp</item>
+    </style>
 </resources>

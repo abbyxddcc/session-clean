@@ -15,8 +15,9 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?colorPrimary"
-            app:contentInsetStart="0dp">
+            android:background="@android:color/transparent"
+            app:contentInsetStart="0dp"
+            app:contentInsetEnd="0dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -27,7 +28,12 @@
                     android:id="@+id/session_toolbar"
                     android:layout_width="match_parent"
                     android:layout_height="?attr/actionBarSize"
-                    android:paddingHorizontal="@dimen/medium_spacing">
+                    android:layout_marginHorizontal="@dimen/glass_screen_margin"
+                    android:layout_marginTop="@dimen/small_spacing"
+                    android:layout_marginBottom="@dimen/very_small_spacing"
+                    android:background="@drawable/glass_bar"
+                    android:elevation="2dp"
+                    android:paddingHorizontal="@dimen/small_spacing">
 
                     <androidx.compose.ui.platform.ComposeView
                         android:id="@+id/profileButton"
@@ -94,7 +100,11 @@
                     android:id="@+id/search_toolbar"
                     android:layout_width="match_parent"
                     android:layout_height="?actionBarSize"
-                    android:layout_marginHorizontal="@dimen/medium_spacing"
+                    android:layout_marginHorizontal="@dimen/glass_screen_margin"
+                    android:layout_marginTop="@dimen/small_spacing"
+                    android:layout_marginBottom="@dimen/very_small_spacing"
+                    android:background="@drawable/glass_bar"
+                    android:paddingHorizontal="@dimen/small_spacing"
                     android:visibility="gone">
 
                     <org.thoughtcrime.securesms.home.search.GlobalSearchInputLayout
@@ -108,7 +118,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="1px"
                     android:background="?android:dividerHorizontal"
-                    android:elevation="1dp" />
+                    android:elevation="1dp"
+                    android:visibility="gone" />
 
                 <androidx.compose.ui.platform.ComposeView
                     tools:visibility="gone"
@@ -215,7 +226,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:clipToPadding="false"
+                    android:layoutAnimation="@anim/layout_glass_list"
+                    android:paddingHorizontal="@dimen/glass_screen_margin"
+                    android:paddingTop="@dimen/very_small_spacing"
                     android:paddingBottom="172dp"
+                    android:overScrollMode="ifContentScrolls"
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                     tools:itemCount="6"
                     tools:listitem="@layout/view_conversation" />
@@ -240,7 +255,14 @@
                         android:layout_gravity="center"
                         app:rippleColor="@color/button_primary_ripple"
                         android:src="@drawable/ic_plus"
-                        app:maxImageSize="32dp"
+                        app:maxImageSize="30dp"
+                        app:fabCustomSize="64dp"
+                        app:backgroundTint="?colorAccent"
+                        app:elevation="14dp"
+                        app:pressedTranslationZ="6dp"
+                        app:shapeAppearanceOverlay="@style/ShapeAppearance.Session.Glass.Fab"
+                        android:outlineAmbientShadowColor="?colorAccent"
+                        android:outlineSpotShadowColor="?colorAccent"
                         android:tint="?message_sent_text_color" />
                 </LinearLayout>
 

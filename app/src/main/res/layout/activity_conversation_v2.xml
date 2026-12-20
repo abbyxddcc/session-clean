@@ -61,7 +61,7 @@
             android:id="@+id/inputBar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?backgroundSecondary"
+            android:background="@android:color/transparent"
             app:layout_constraintBottom_toTopOf="@+id/bottomSpacer"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/recreateGroupButtonContainer"
@@ -274,7 +274,7 @@
             android:id="@+id/bottomSpacer"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:background="?backgroundSecondary"
+            android:background="@android:color/transparent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent" />
 

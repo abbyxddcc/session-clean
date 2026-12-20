@@ -2,6 +2,10 @@ package org.thoughtcrime.securesms.ui.components
 
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -71,10 +75,22 @@ fun Button(
     contentPadding: PaddingValues = type.contentPadding,
     content: @Composable RowScope.() -> Unit
 ) {
+    // Glass redesign: buttons sink slightly while pressed and spring back on release
+    val pressed by interactionSource.collectIsPressedAsState()
+    val pressScale by animateFloatAsState(
+        targetValue = if (pressed && enabled) 0.95f else 1f,
+        animationSpec = spring(dampingRatio = 0.55f, stiffness = 700f),
+        label = "buttonPressScale"
+    )
+
     style.applyButtonConstraints {
         androidx.compose.material3.Button(
             onClick = onClick,
             modifier = modifier
+                .graphicsLayer {
+                    scaleX = pressScale
+                    scaleY = pressScale
+                }
                 .heightIn(min = style.minHeight)
                 .defaultMinSize(minWidth = minWidth),
             enabled = enabled,

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Glass redesign: staggered entrance for the conversation list -->
+<layoutAnimation xmlns:android="http://schemas.android.com/apk/res/android"
+    android:animation="@anim/glass_item_enter"
+    android:animationOrder="normal"
+    android:delay="12%" />

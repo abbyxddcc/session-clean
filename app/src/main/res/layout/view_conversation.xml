@@ -5,13 +5,17 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     xmlns:tools="http://schemas.android.com/tools"
+    android:layout_marginVertical="@dimen/glass_card_gap"
     android:gravity="center_vertical"
-    android:orientation="horizontal">
+    android:orientation="horizontal"
+    android:stateListAnimator="@animator/glass_press_scale">
 
     <View
         android:id="@+id/accentView"
         android:layout_width="@dimen/accent_line_thickness"
         android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/small_spacing"
+        android:layout_marginVertical="@dimen/medium_spacing"
         android:background="?colorAccent" />
 
     <androidx.compose.ui.platform.ComposeView
@@ -19,7 +23,7 @@
         android:layout_width="@dimen/medium_profile_picture_size"
         android:layout_height="@dimen/medium_profile_picture_size"
         android:layout_marginTop="@dimen/medium_spacing"
-        android:layout_marginStart="@dimen/medium_spacing"
+        android:layout_marginStart="@dimen/small_spacing"
         android:layout_marginBottom="@dimen/medium_spacing" />
 
     <FrameLayout

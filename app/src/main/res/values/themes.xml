@@ -40,6 +40,10 @@
        <item name="prominentButtonColor">?colorAccent</item>
        <item name="colorError">?danger</item>
        <item name="transparent">@color/transparent</item>
+       <!-- Glass redesign (dark defaults, light themes override) -->
+       <item name="glassFill">#14FFFFFF</item>
+       <item name="glassFillStrong">#26FFFFFF</item>
+       <item name="glassStroke">#24FFFFFF</item>
 
        <item name="android:actionMenuTextAppearance">@style/MenuTextAppearance</item>
    </style>
@@ -354,6 +358,10 @@
         <item name="scroll_to_bottom_button_border">@color/classic_light_2</item>
         <item name="message_selected">@color/classic_light_3</item>
 
+        <!-- Glass redesign -->
+        <item name="glassFill">#8CFFFFFF</item>
+        <item name="glassFillStrong">#C7FFFFFF</item>
+        <item name="glassStroke">#1A000000</item>
     </style>
 
     <style name="Ocean.Dark">
@@ -519,6 +527,10 @@
         <item name="conversation_unread_background_color">@color/ocean_light_5</item>
         <item name="conversation_pinned_icon_color">?android:textColorSecondary</item>
         <item name="message_selected">@color/ocean_light_5</item>
+        <!-- Glass redesign -->
+        <item name="glassFill">#8CFFFFFF</item>
+        <item name="glassFillStrong">#C7FFFFFF</item>
+        <item name="glassStroke">#1A000000</item>
     </style>
 
     <!-- For testing / XML rendering -->

@@ -61,9 +61,10 @@ fun BaseBottomSheet(
         modifier = modifier,
         onDismissRequest = onDismissRequest,
         sheetState = sheetState,
+        // Glass redesign: rounder sheet corners
         shape = RoundedCornerShape(
-            topStart = LocalDimensions.current.contentSpacing,
-            topEnd = LocalDimensions.current.contentSpacing
+            topStart = LocalDimensions.current.shapeMedium + LocalDimensions.current.xxxsSpacing,
+            topEnd = LocalDimensions.current.shapeMedium + LocalDimensions.current.xxxsSpacing
         ),
         dragHandle = dragHandle,
         containerColor = LocalColors.current.backgroundSecondary

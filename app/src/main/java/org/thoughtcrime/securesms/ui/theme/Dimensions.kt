@@ -43,12 +43,13 @@ data class Dimensions(
     val iconXXLarge: Dp = 90.dp,
     val iconXXLargeAvatar: Dp = 190.dp,
 
-    val shapeXXSmall : Dp = 6.dp,
-    val shapeExtraSmall: Dp = 8.dp,
-    val shapeSmall: Dp = 12.dp,
-    val shapeMedium: Dp = 16.dp,
+    // Glass redesign: rounder, softer shapes
+    val shapeXXSmall : Dp = 8.dp,
+    val shapeExtraSmall: Dp = 12.dp,
+    val shapeSmall: Dp = 18.dp,
+    val shapeMedium: Dp = 24.dp,
 
-    val messageCornerRadius: Dp = 16.dp,
+    val messageCornerRadius: Dp = 20.dp,
     val messageVerticalPadding: Dp = 10.dp,
 
     val maxContentWidth: Dp = 410.dp,

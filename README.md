@@ -1,3 +1,11 @@
+> **Session Glass** — an unofficial fork of Session Android with a modernised "glass" interface:
+> aurora backgrounds, frosted cards and composer, gradient message bubbles, rounder shapes and
+> smoother animations. The messaging, networking and encryption code is unchanged from upstream.
+> Not affiliated with the Session Technology Foundation. Licensed under the GPLv3 like the original.
+>
+> The `Build Session Glass APK` GitHub Actions workflow builds an APK that installs next to the
+> official app (`network.loki.messenger.fork`).
+
 # Session Android 
 
 [Download on the Google Play Store](https://getsession.org/android)

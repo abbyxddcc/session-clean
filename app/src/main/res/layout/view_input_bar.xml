@@ -13,7 +13,8 @@
         <View
             android:layout_width="match_parent"
             android:layout_height="1px"
-            android:background="@color/separator" />
+            android:background="@color/separator"
+            android:visibility="gone" />
 
         <!-- Additional content layout is a LinearLayout with a vertical split (i.e., it uses rows) to
         allow multiple Views to exist, specifically both QuoteDraft and LinkPreviewDraft Views -->
@@ -23,12 +24,16 @@
             android:layout_height="wrap_content"
             android:orientation="vertical" />
 
+        <!-- Glass redesign: floating frosted composer -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:paddingVertical="8dp"
-            android:paddingHorizontal="16dp"
-            tools:background="@color/classic_dark_2">
+            android:layout_marginHorizontal="@dimen/glass_screen_margin"
+            android:layout_marginTop="@dimen/very_small_spacing"
+            android:layout_marginBottom="@dimen/small_spacing"
+            android:background="@drawable/glass_input_bar"
+            android:paddingVertical="6dp"
+            android:paddingHorizontal="8dp">
 
             <RelativeLayout
                 android:id="@+id/attachmentsButtonContainer"

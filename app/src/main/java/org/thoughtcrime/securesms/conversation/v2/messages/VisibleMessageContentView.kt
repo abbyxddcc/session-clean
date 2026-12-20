@@ -54,6 +54,7 @@ import org.thoughtcrime.securesms.database.model.MessageId
 import org.thoughtcrime.securesms.database.model.MessageRecord
 import org.thoughtcrime.securesms.database.model.MmsMessageRecord
 import org.thoughtcrime.securesms.mms.PartAuthority
+import org.thoughtcrime.securesms.util.MessageBubbleView
 import org.thoughtcrime.securesms.util.GlowViewUtilities
 import org.thoughtcrime.securesms.util.SearchUtil
 import org.thoughtcrime.securesms.util.getAccentColor
@@ -98,6 +99,9 @@ class VisibleMessageContentView : ConstraintLayout {
         val color = if (message.isOutgoing) context.getAccentColor()
         else context.getColorFromAttr(R.attr.message_received_background_color)
         binding.contentParent.mainColor = color
+        // Glass redesign: gradient for our own messages, frosted glass for everyone else's
+        binding.contentParent.bubbleStyle = if (message.isOutgoing) MessageBubbleView.BubbleStyle.Outgoing
+        else MessageBubbleView.BubbleStyle.Incoming
         binding.documentView.root.backgroundTintList = ColorStateList.valueOf(color)
         binding.voiceMessageView.root.backgroundTintList = ColorStateList.valueOf(color)
         binding.contentParent.cornerRadius = resources.getDimension(R.dimen.message_corner_radius)

@@ -27,6 +27,11 @@
     <attr name="conversation_background" format="reference|color"/>
     <attr name="transparent" format="reference|color"/>
 
+    <!-- Glass redesign: translucent surfaces drawn over the aurora background -->
+    <attr name="glassFill" format="reference|color"/>
+    <attr name="glassFillStrong" format="reference|color"/>
+    <attr name="glassStroke" format="reference|color"/>
+
     <attr name="emoji_text_color" format="color" />
 
     <attr name="emoji_category_recent" format="reference"/>

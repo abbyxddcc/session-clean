@@ -8,6 +8,7 @@
     android:contentDescription="@string/AccessibilityId_sessionMessageRequestsBanner"
     android:gravity="center_vertical"
     android:orientation="horizontal"
+    android:stateListAnimator="@animator/glass_press_scale"
     android:paddingStart="@dimen/accent_line_thickness"
     android:paddingEnd="@dimen/medium_spacing">
 

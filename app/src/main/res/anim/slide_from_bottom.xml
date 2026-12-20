@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Glass redesign: screens rise up with a soft fade -->
 <set
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:interpolator="@android:anim/decelerate_interpolator">
+    android:shareInterpolator="false">
 
     <translate
-        android:duration="250"
-        android:fromYDelta="100%"
+        android:duration="380"
+        android:fromYDelta="18%"
+        android:interpolator="@android:interpolator/fast_out_slow_in"
         android:toYDelta="0%" />
+
+    <alpha
+        android:duration="260"
+        android:fromAlpha="0.0"
+        android:interpolator="@android:interpolator/linear_out_slow_in"
+        android:toAlpha="1.0" />
 
 </set>

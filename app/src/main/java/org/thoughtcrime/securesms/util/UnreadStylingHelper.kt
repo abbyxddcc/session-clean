@@ -2,7 +2,7 @@ package org.thoughtcrime.securesms.util
 
 import android.content.Context
 import android.graphics.Typeface
-import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.Drawable
 import android.widget.TextView
 import androidx.core.content.ContextCompat
@@ -32,10 +32,12 @@ object UnreadStylingHelper {
         return if (isUnread) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
     }
 
-    fun getAccentBackground(context: Context) : ColorDrawable {
-        val accentColor = context.getAccentColor()
-        val background = ColorDrawable(accentColor)
-
-        return background
+    fun getAccentBackground(context: Context) : Drawable {
+        // Glass redesign: a soft rounded pill instead of a hard edge line
+        return GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = context.resources.displayMetrics.density * 100f
+            setColor(context.getAccentColor())
+        }
     }
 }

@@ -186,7 +186,8 @@ fun ConversationAppBar(
                                 )
                             }
                         },
-                        colors = appBarColors(LocalColors.current.background)
+                        // Glass redesign: translucent bar so the aurora glows through
+                        colors = appBarColors(LocalColors.current.background.copy(alpha = 0.55f))
                     )
                 }
 

@@ -48,7 +48,7 @@ val getGitHash = providers
 
 val firebaseEnabledVariants = listOf("play", "fdroid")
 val nonPlayVariants = listOf("fdroid", "website") + if (huaweiEnabled) listOf("huawei") else emptyList()
-val nonDebugBuildTypes = listOf("release", "releaseWithDebugMenu", "qa", "automaticQa")
+val nonDebugBuildTypes = listOf("release", "releaseWithDebugMenu", "qa", "automaticQa", "fork")
 
 fun VariantDimension.devNetDefaultOn(defaultOn: Boolean) {
     val fqEnumClass = "org.session.libsession.utilities.Environment"
@@ -211,6 +211,19 @@ android {
 
             setAlternativeAppName("Session QA")
             setAuthorityPostfix("")
+        }
+
+        // Glass redesign fork: an optimised release build that installs next to the official app
+        create("fork") {
+            initWith(getByName("release"))
+
+            matchingFallbacks += "release"
+
+            signingConfig = signingConfigs.getByName("debug")
+
+            applicationIdSuffix = ".fork"
+            setAlternativeAppName("Session Glass")
+            setAuthorityPostfix(".fork")
         }
 
         create("automaticQa") {

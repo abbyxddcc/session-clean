@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Glass redesign: floating frosted bar (home top bar, search bar) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="@dimen/glass_bar_radius" />
+    <solid android:color="?glassFillStrong" />
+    <stroke
+        android:width="@dimen/glass_stroke_width"
+        android:color="?glassStroke" />
+</shape>

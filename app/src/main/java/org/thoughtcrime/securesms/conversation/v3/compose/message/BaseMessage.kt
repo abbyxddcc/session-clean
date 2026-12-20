@@ -60,6 +60,9 @@ import org.thoughtcrime.securesms.ui.theme.LocalType
 import org.thoughtcrime.securesms.ui.theme.PreviewTheme
 import org.thoughtcrime.securesms.ui.theme.SessionColorsParameterProvider
 import org.thoughtcrime.securesms.ui.theme.ThemeColors
+import org.thoughtcrime.securesms.ui.theme.accentGradient
+import org.thoughtcrime.securesms.ui.theme.glassEdge
+import org.thoughtcrime.securesms.ui.theme.glassSurface
 import org.thoughtcrime.securesms.ui.theme.bold
 import org.thoughtcrime.securesms.ui.theme.primaryBlue
 import org.thoughtcrime.securesms.util.AvatarUIData
@@ -253,6 +256,7 @@ fun RecipientMessageContent(
                         MessageBubble(
                             modifier = Modifier.accentHighlight(alpha = highlightAlpha),
                             color = if (outgoing) LocalColors.current.accent else LocalColors.current.backgroundBubbleReceived,
+                            outgoing = outgoing,
                             content = contentColumn
                         )
                     } else {
@@ -387,15 +391,25 @@ fun MessageContentRenderer(
 fun MessageBubble(
     color: Color,
     modifier: Modifier = Modifier,
+    outgoing: Boolean = color == LocalColors.current.accent,
     content: @Composable () -> Unit = {}
 ) {
+    val shape = RoundedCornerShape(LocalDimensions.current.messageCornerRadius)
+    // Glass redesign: accent gradient for our own messages, frosted glass for the others
+    val surface = if (outgoing) {
+        Modifier.background(brush = accentGradient(color), shape = shape)
+    } else {
+        Modifier.glassSurface(
+            shape = shape,
+            fill = color.copy(alpha = color.alpha * 0.82f),
+            edge = LocalColors.current.glassEdge
+        )
+    }
+
     Box(
         modifier = modifier
-            .background(
-                color = color,
-                shape = RoundedCornerShape(LocalDimensions.current.messageCornerRadius)
-            )
-            .clip(shape = RoundedCornerShape(LocalDimensions.current.messageCornerRadius))
+            .then(surface)
+            .clip(shape = shape)
     ) {
         content()
     }
