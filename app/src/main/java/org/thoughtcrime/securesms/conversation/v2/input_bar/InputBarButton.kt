@@ -76,7 +76,7 @@ class InputBarButton : RelativeLayout {
 
     private val imageView by lazy {
         val result = ImageView(context)
-        val size = toPx(20, resources)
+        val size = toPx(18, resources) // iMessage redesign: smaller glyph in the smaller round button
         result.layoutParams = LayoutParams(size, size)
         result.scaleType = ImageView.ScaleType.CENTER_INSIDE
         result.setImageResource(iconID)

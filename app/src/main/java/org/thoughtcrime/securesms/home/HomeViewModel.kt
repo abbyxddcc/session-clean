@@ -158,11 +158,17 @@ class HomeViewModel @Inject constructor(
     ) { (unapproveConvoCount, convoList), typingStatus, hiddenMessageRequest ->
         Data(
             items = buildList {
+                // iMessage redesign: pinned conversations become big round photos at the top
+                val (pinned, others) = convoList.partition { it.isPinned }
+                if (pinned.isNotEmpty()) {
+                    add(Item.PinnedConversations(pinned))
+                }
+
                 if (unapproveConvoCount > 0 && !hiddenMessageRequest) {
                     add(Item.MessageRequests(unapproveConvoCount))
                 }
 
-                convoList.mapTo(this) { thread ->
+                others.mapTo(this) { thread ->
                     Item.Thread(
                         thread = thread,
                         isTyping = typingStatus.contains(thread.threadId),
@@ -369,6 +375,8 @@ class HomeViewModel @Inject constructor(
         ) : Item
 
         data class MessageRequests(val count: Int) : Item
+
+        data class PinnedConversations(val threads: List<ThreadRecord>) : Item
     }
 
 

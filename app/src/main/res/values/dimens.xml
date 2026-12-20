@@ -33,8 +33,8 @@
     <dimen name="path_row_dot_size">8dp</dimen>
     <dimen name="path_row_expanded_dot_size">16dp</dimen>
     <dimen name="input_bar_height">56dp</dimen>
-    <dimen name="input_bar_button_collapsed_size">40dp</dimen>
-    <dimen name="input_bar_button_expanded_size">48dp</dimen>
+    <dimen name="input_bar_button_collapsed_size">30dp</dimen> <!-- iMessage redesign: send button sits inside the field -->
+    <dimen name="input_bar_button_expanded_size">38dp</dimen>
     <dimen name="dialog_radio_height">42dp</dimen>
 
     <!-- Distances -->
@@ -94,5 +94,8 @@
     <dimen name="imessage_name_size">17sp</dimen>
     <dimen name="imessage_secondary_size">15sp</dimen>
     <dimen name="imessage_unread_dot">10dp</dimen>
-    <dimen name="imessage_input_radius">18dp</dimen>
+    <dimen name="imessage_input_radius">19dp</dimen>
+    <dimen name="imessage_bottom_bar_height">48dp</dimen>
+    <dimen name="imessage_bottom_bar_offset">8dp</dimen>
+    <dimen name="imessage_pin_avatar">72dp</dimen>
 </resources>

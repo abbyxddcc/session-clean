@@ -83,6 +83,7 @@
 
                     <RelativeLayout
                         android:id="@+id/searchViewContainer"
+                        android:visibility="gone"
                         android:background="?selectableItemBackgroundBorderless"
                         android:contentDescription="@string/AccessibilityId_searchIcon"
                         android:padding="@dimen/very_small_spacing"
@@ -253,26 +254,70 @@
                     android:layout_height="match_parent"
                     android:visibility="gone"/>
 
+                <!-- iMessage redesign (iOS 26): search field and compose button float at the bottom -->
                 <LinearLayout
+                    android:id="@+id/bottomBar"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="bottom|end"
-                    android:layout_marginEnd="@dimen/medium_spacing"
-                    android:orientation="vertical">
+                    android:layout_gravity="bottom"
+                    android:clipToPadding="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/medium_spacing"
+                    android:paddingTop="@dimen/very_small_spacing">
+
+                    <LinearLayout
+                        android:id="@+id/bottomSearchBar"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/imessage_bottom_bar_height"
+                        android:layout_weight="1"
+                        android:background="@drawable/imessage_search_pill"
+                        android:clickable="true"
+                        android:contentDescription="@string/search"
+                        android:elevation="2dp"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="14dp">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_search"
+                            app:tint="?android:textColorTertiary" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:maxLines="1"
+                            android:text="@string/search"
+                            android:textColor="?android:textColorTertiary"
+                            android:textSize="@dimen/imessage_name_size" />
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_mic"
+                            app:tint="?android:textColorTertiary" />
+                    </LinearLayout>
 
                     <com.google.android.material.floatingactionbutton.FloatingActionButton
                         android:id="@+id/newConversationButton"
                         android:contentDescription="@string/AccessibilityId_conversationsNew"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="center"
+                        android:layout_marginStart="12dp"
                         app:rippleColor="@color/button_primary_ripple"
                         android:src="@drawable/ic_pencil"
-                        app:maxImageSize="24dp"
-                        app:fabCustomSize="56dp"
+                        app:maxImageSize="22dp"
+                        app:fabCustomSize="@dimen/imessage_bottom_bar_height"
                         app:backgroundTint="?backgroundSecondary"
-                        app:elevation="6dp"
-                        app:pressedTranslationZ="2dp"
+                        app:elevation="2dp"
+                        app:pressedTranslationZ="1dp"
                         app:shapeAppearanceOverlay="@style/ShapeAppearance.Session.IMessage.Fab"
                         android:tint="?colorAccent" />
                 </LinearLayout>

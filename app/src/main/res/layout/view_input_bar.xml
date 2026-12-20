@@ -36,7 +36,7 @@
                 android:layout_width="@dimen/input_bar_button_expanded_size"
                 android:layout_height="@dimen/input_bar_button_expanded_size"
                 android:layout_alignParentStart="true"
-                android:layout_alignParentTop="true"
+                android:layout_alignBottom="@+id/inputBarEditText"
                 android:contentDescription="@string/AccessibilityId_attachmentsButton"
                 tools:background="@color/classic_dark_3"/>
 
@@ -46,12 +46,12 @@
                 android:layout_height="wrap_content"
                 android:layout_centerInParent="true"
                 android:layout_toEndOf="@+id/attachmentsButtonContainer"
-                android:layout_toStartOf="@+id/microphoneOrSendButtonContainer"
-                android:layout_marginHorizontal="6dp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginStart="8dp"
                 android:background="@drawable/imessage_input_field"
-                android:minHeight="36dp"
+                android:minHeight="@dimen/input_bar_button_expanded_size"
                 android:paddingStart="14dp"
-                android:paddingEnd="14dp"
+                android:paddingEnd="42dp"
                 android:paddingTop="7dp"
                 android:paddingBottom="7dp"
                 android:contentDescription="@string/AccessibilityId_inputBox"
@@ -105,7 +105,7 @@
                 android:layout_width="@dimen/input_bar_button_expanded_size"
                 android:layout_height="@dimen/input_bar_button_expanded_size"
                 android:layout_alignParentEnd="true"
-                android:layout_alignParentTop="true"
+                android:layout_alignBottom="@+id/inputBarEditText"
                 tools:background="@color/classic_dark_3"/>
 
         </RelativeLayout>

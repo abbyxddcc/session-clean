@@ -177,6 +177,7 @@ class HomeActivity : ScreenLockActionBarActivity(),
             listener = this,
             showMessageRequests = ::showMessageRequests,
             hideMessageRequests = ::hideMessageRequests,
+            avatarUtils = avatarUtils,
         )
     }
 
@@ -310,6 +311,10 @@ class HomeActivity : ScreenLockActionBarActivity(),
         }
 
         binding.searchViewContainer.setOnClickListener {
+            homeViewModel.onSearchClicked()
+        }
+        // iMessage redesign: the search field sits at the bottom, like iOS 26
+        binding.bottomSearchBar.setOnClickListener {
             homeViewModel.onSearchClicked()
         }
         binding.sessionToolbar.disableClipping()
@@ -1093,9 +1098,9 @@ class HomeActivity : ScreenLockActionBarActivity(),
             }
         )
 
-        binding.newConversationButton.applyBottomInsetMargin(
+        binding.bottomBar.applyBottomInsetMargin(
             typeMask = WindowInsetsCompat.Type.navigationBars(),
-            extraBottom = resources.getDimensionPixelSize(R.dimen.new_conversation_button_bottom_offset)
+            extraBottom = resources.getDimensionPixelSize(R.dimen.imessage_bottom_bar_offset)
         )
     }
 

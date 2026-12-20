@@ -23,6 +23,10 @@ class HomeDiffUtil(
             return true
         }
 
+        if (oldItem is HomeViewModel.Item.PinnedConversations && newItem is HomeViewModel.Item.PinnedConversations) {
+            return true
+        }
+
         if (oldItem is HomeViewModel.Item.Thread && newItem is HomeViewModel.Item.Thread) {
             return oldItem.thread.threadId == newItem.thread.threadId
         }
@@ -37,6 +41,17 @@ class HomeDiffUtil(
         // If both are message requests, we can compare them directly
         if (old is HomeViewModel.Item.MessageRequests && new is HomeViewModel.Item.MessageRequests) {
             return old.count == new.count
+        }
+
+        // Pinned conversations: same threads, same unread state, same recipients
+        if (old is HomeViewModel.Item.PinnedConversations && new is HomeViewModel.Item.PinnedConversations) {
+            return old.threads.size == new.threads.size &&
+                old.threads.zip(new.threads).all { (a, b) ->
+                    a.threadId == b.threadId &&
+                        a.unreadCount == b.unreadCount &&
+                        a.isUnread == b.isUnread &&
+                        a.recipient == b.recipient
+                }
         }
 
         // If one of the items is not a thread, we can't compare them, it's always false

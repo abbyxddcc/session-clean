@@ -356,6 +356,10 @@ class VisibleMessageView : FrameLayout {
                         context.getString(it)
         }
         messageStatus.iconTint?.let(binding.messageStatusTextView::setTextColor)
+        // iMessage redesign: grey status text, red only when sending failed
+        if (!message.isFailed) {
+            binding.messageStatusTextView.setTextColor(context.getColorFromAttr(android.R.attr.textColorTertiary))
+        }
         messageStatus.iconId?.let { ContextCompat.getDrawable(context, it) }
             ?.run { messageStatus.iconTint?.let { mutate().apply { setTint(it) } } ?: this }
             ?.let(binding.messageStatusImageView::setImageDrawable)

@@ -127,8 +127,18 @@ fun ConversationAppBar(
                                     Spacer(modifier = Modifier.height(LocalDimensions.current.tinySpacing))
                                 }
 
+                                // iOS 26: the name sits in a small rounded "glass" capsule under the photo
+                                val namePill: Modifier = if (data.showAvatar) {
+                                    Modifier
+                                        .background(
+                                            color = LocalColors.current.backgroundSecondary.copy(alpha = 0.9f),
+                                            shape = CircleShape
+                                        )
+                                        .padding(horizontal = 10.dp, vertical = 3.dp)
+                                } else Modifier
+
                                 Row(
-                                    modifier = openSettings,
+                                    modifier = openSettings.then(namePill),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     ProBadgeText(
@@ -182,7 +192,19 @@ fun ConversationAppBar(
                             }
                         },
                         navigationIcon = {
-                            AppBarBackIcon(onBack = onBackPressed)
+                            // iOS 26: back chevron inside a round "glass" button
+                            Box(
+                                modifier = Modifier
+                                    .padding(start = LocalDimensions.current.xxsSpacing)
+                                    .size(LocalDimensions.current.iconLarge)
+                                    .background(
+                                        color = LocalColors.current.backgroundSecondary.copy(alpha = 0.9f),
+                                        shape = CircleShape
+                                    ),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                AppBarBackIcon(onBack = onBackPressed)
+                            }
                         },
                         actions = {
                             if (BuildConfig.DEBUG) {
@@ -198,15 +220,27 @@ fun ConversationAppBar(
                             }
 
                             if (data.showCall) {
-                                IconButton(
-                                    onClick = onCallPressed
+                                // iOS 26: call button inside a round "glass" button
+                                Box(
+                                    modifier = Modifier
+                                        .padding(end = LocalDimensions.current.xxsSpacing)
+                                        .size(LocalDimensions.current.iconLarge)
+                                        .background(
+                                            color = LocalColors.current.backgroundSecondary.copy(alpha = 0.9f),
+                                            shape = CircleShape
+                                        ),
+                                    contentAlignment = Alignment.Center
                                 ) {
-                                    Icon(
-                                        painter = painterResource(id = R.drawable.ic_phone),
-                                        contentDescription = stringResource(id = R.string.AccessibilityId_call),
-                                        tint = LocalColors.current.accent,
-                                        modifier = Modifier.size(LocalDimensions.current.iconMedium)
-                                    )
+                                    IconButton(
+                                        onClick = onCallPressed
+                                    ) {
+                                        Icon(
+                                            painter = painterResource(id = R.drawable.ic_phone),
+                                            contentDescription = stringResource(id = R.string.AccessibilityId_call),
+                                            tint = LocalColors.current.accent,
+                                            modifier = Modifier.size(LocalDimensions.current.iconMedium)
+                                        )
+                                    }
                                 }
                             }
                         },
