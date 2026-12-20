@@ -24,14 +24,10 @@
             android:layout_height="wrap_content"
             android:orientation="vertical" />
 
-        <!-- Glass redesign: floating frosted composer -->
+        <!-- iMessage redesign: "+" button, rounded message field, send button -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginHorizontal="@dimen/glass_screen_margin"
-            android:layout_marginTop="@dimen/very_small_spacing"
-            android:layout_marginBottom="@dimen/small_spacing"
-            android:background="@drawable/glass_input_bar"
             android:paddingVertical="6dp"
             android:paddingHorizontal="8dp">
 
@@ -51,8 +47,13 @@
                 android:layout_centerInParent="true"
                 android:layout_toEndOf="@+id/attachmentsButtonContainer"
                 android:layout_toStartOf="@+id/microphoneOrSendButtonContainer"
-                android:layout_marginHorizontal="16dp"
-                android:background="@null"
+                android:layout_marginHorizontal="6dp"
+                android:background="@drawable/imessage_input_field"
+                android:minHeight="36dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:paddingTop="7dp"
+                android:paddingBottom="7dp"
                 android:contentDescription="@string/AccessibilityId_inputBox"
                 android:gravity="center_vertical"
                 android:maxLines="6"

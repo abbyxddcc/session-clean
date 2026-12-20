@@ -47,11 +47,7 @@ class HomeAdapter(
                 ViewMessageRequestBannerBinding.inflate(LayoutInflater.from(parent.context)).apply {
                     root.setOnClickListener { showMessageRequests() }
                     root.setOnLongClickListener { hideMessageRequests(); true }
-                    root.layoutParams = RecyclerView.LayoutParams(RecyclerView.LayoutParams.MATCH_PARENT, RecyclerView.LayoutParams.WRAP_CONTENT).apply {
-                        // Glass redesign: float the banner as its own card, like the conversations below it
-                        val gap = parent.resources.getDimensionPixelSize(R.dimen.glass_card_gap)
-                        setMargins(0, gap, 0, gap)
-                    }
+                    root.layoutParams = RecyclerView.LayoutParams(RecyclerView.LayoutParams.MATCH_PARENT, RecyclerView.LayoutParams.WRAP_CONTENT)
                 }.let(::HeaderFooterViewHolder)
             }
             ITEM_TYPE_CONVO -> {

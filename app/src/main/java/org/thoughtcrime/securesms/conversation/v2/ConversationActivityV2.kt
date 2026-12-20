@@ -214,7 +214,6 @@ import org.thoughtcrime.securesms.sskenvironment.TypingStatusRepository
 import org.thoughtcrime.securesms.ui.LatchedAnimatedVisibility
 import org.thoughtcrime.securesms.ui.components.AudioMiniPlayer
 import org.thoughtcrime.securesms.ui.components.ConversationAppBar
-import org.thoughtcrime.securesms.ui.glass.applyAuroraWindowBackground
 import org.thoughtcrime.securesms.ui.setThemedContent
 import org.thoughtcrime.securesms.util.ActivityDispatcher
 import org.thoughtcrime.securesms.util.DateUtils
@@ -609,8 +608,6 @@ class ConversationActivityV2 : ScreenLockActionBarActivity(), InputBarDelegate,
 
         binding = ActivityConversationV2Binding.inflate(layoutInflater)
         setContentView(binding.root)
-        // Glass redesign: ambient aurora behind the messages and the floating composer
-        applyAuroraWindowBackground()
 
         setupWindowInsets()
 

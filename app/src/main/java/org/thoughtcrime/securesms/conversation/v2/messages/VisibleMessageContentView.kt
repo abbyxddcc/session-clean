@@ -99,9 +99,10 @@ class VisibleMessageContentView : ConstraintLayout {
         val color = if (message.isOutgoing) context.getAccentColor()
         else context.getColorFromAttr(R.attr.message_received_background_color)
         binding.contentParent.mainColor = color
-        // Glass redesign: gradient for our own messages, frosted glass for everyone else's
+        // iMessage redesign: blue/grey bubbles with a tail on the last message of each group
         binding.contentParent.bubbleStyle = if (message.isOutgoing) MessageBubbleView.BubbleStyle.Outgoing
         else MessageBubbleView.BubbleStyle.Incoming
+        binding.contentParent.showTail = isEndOfMessageCluster
         binding.documentView.root.backgroundTintList = ColorStateList.valueOf(color)
         binding.voiceMessageView.root.backgroundTintList = ColorStateList.valueOf(color)
         binding.contentParent.cornerRadius = resources.getDimension(R.dimen.message_corner_radius)

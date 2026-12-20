@@ -73,16 +73,17 @@ class ConversationView : LinearLayout {
             binding.accentView.background = UnreadStylingHelper.getAccentBackground(context)
             // Using thread.isRead we can determine if the last message was our own, and display it as 'read' even though previous messages may not be
             // This would also not trigger the disappearing message timer which may or may not be desirable
-            binding.accentView.visibility = if(hasUnreadCount) View.VISIBLE else View.INVISIBLE
+            // iMessage redesign: a single blue dot marks unread conversations
+            binding.accentView.visibility = if(hasUnreadCount || isMarkedUnread) View.VISIBLE else View.INVISIBLE
         }
 
         binding.unreadCountTextView.apply{
             text = UnreadStylingHelper.formatUnreadCount(unreadCount)
-            isVisible = hasUnreadCount
+            isVisible = false // iMessage redesign: no counters, the dot is enough
         }
 
         binding.unreadMentionBadge.isVisible = thread.unreadMentionCount != 0
-        binding.markedUnreadIndicator.isVisible = isMarkedUnread
+        binding.markedUnreadIndicator.isVisible = false // iMessage redesign: shown as the unread dot
 
         val senderDisplayName = getTitle(thread.recipient)
 

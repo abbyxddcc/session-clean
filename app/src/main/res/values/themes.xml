@@ -40,12 +40,12 @@
        <item name="prominentButtonColor">?colorAccent</item>
        <item name="colorError">?danger</item>
        <item name="transparent">@color/transparent</item>
-       <!-- Glass redesign (dark defaults, light themes override) -->
-       <item name="glassFill">#14FFFFFF</item>
-       <item name="glassFillStrong">#26FFFFFF</item>
-       <item name="glassStroke">#24FFFFFF</item>
 
        <item name="android:actionMenuTextAppearance">@style/MenuTextAppearance</item>
+
+       <!-- iMessage redesign: Inter everywhere (closest open typeface to San Francisco) -->
+       <item name="android:fontFamily">@font/inter</item>
+       <item name="fontFamily">@font/inter</item>
    </style>
 
     <!-- This should be the default theme for the application. -->
@@ -182,7 +182,7 @@
         <item name="dividerVertical">?android:textColorTertiary</item>
         <item name="dividerHorizontal">?dividerVertical</item>
         <item name="message_received_background_color">#F2F2F2</item>
-        <item name="colorAccent">@color/accent_green</item>
+        <item name="colorAccent">@color/accent_blue</item>
         <item name="tabStyle">@style/Widget.Session.TabLayout</item>
     </style>
 
@@ -248,7 +248,7 @@
         <item name="conversation_unread_background_color">@color/classic_dark_1</item>
         <item name="conversation_pinned_icon_color">?android:textColorSecondary</item>
         <item name="unreadIndicatorBackgroundColor">?colorAccent</item>
-        <item name="unreadIndicatorTextColor">@color/classic_dark_0</item>
+        <item name="unreadIndicatorTextColor">@color/white</item>
         
         <!-- New conversation button -->
         <item name="conversation_menu_background_color">@color/classic_dark_1</item>
@@ -258,7 +258,7 @@
         <item name="message_received_background_color">@color/classic_dark_2</item>
         <item name="message_received_text_color">@color/classic_dark_6</item>
         <item name="message_sent_background_color">?colorAccent</item>
-        <item name="message_sent_text_color">@color/classic_dark_0</item>
+        <item name="message_sent_text_color">@color/white</item>
         <item name="message_status_color">@color/classic_dark_5</item>
         <item name="input_bar_text_hint">@color/classic_dark_5</item>
         <item name="input_bar_text_user">@color/classic_dark_6</item>
@@ -334,7 +334,7 @@
         <item name="conversation_unread_background_color">@color/classic_light_6</item>
         <item name="conversation_pinned_icon_color">?android:textColorSecondary</item>
         <item name="unreadIndicatorBackgroundColor">?colorAccent</item>
-        <item name="unreadIndicatorTextColor">@color/classic_light_0</item>
+        <item name="unreadIndicatorTextColor">@color/white</item>
         <!-- New conversation button -->
         <item name="conversation_menu_background_color">@color/classic_light_6</item>
         <item name="conversationMenuSearchBackgroundColor">@color/classic_light_6</item>
@@ -343,7 +343,7 @@
         <item name="message_received_background_color">@color/classic_light_4</item>
         <item name="message_received_text_color">@color/classic_light_0</item>
         <item name="message_sent_background_color">?colorAccent</item>
-        <item name="message_sent_text_color">@color/classic_light_0</item>
+        <item name="message_sent_text_color">@color/white</item>
         <item name="message_status_color">@color/classic_light_1</item>
         <item name="input_bar_text_hint">@color/classic_light_1</item>
         <item name="input_bar_text_user">@color/classic_light_0</item>
@@ -358,10 +358,6 @@
         <item name="scroll_to_bottom_button_border">@color/classic_light_2</item>
         <item name="message_selected">@color/classic_light_3</item>
 
-        <!-- Glass redesign -->
-        <item name="glassFill">#8CFFFFFF</item>
-        <item name="glassFillStrong">#C7FFFFFF</item>
-        <item name="glassStroke">#1A000000</item>
     </style>
 
     <style name="Ocean.Dark">
@@ -418,7 +414,7 @@
         <item name="conversation_unread_background_color">@color/ocean_dark_3</item>
         <item name="conversation_pinned_icon_color">?android:textColorSecondary</item>
         <item name="unreadIndicatorBackgroundColor">?colorAccent</item>
-        <item name="unreadIndicatorTextColor">@color/ocean_dark_0</item>
+        <item name="unreadIndicatorTextColor">@color/white</item>
         <item name="conversation_menu_background_color">@color/ocean_dark_3</item>
         <item name="conversationMenuSearchBackgroundColor">@color/ocean_dark_2</item>
 
@@ -426,7 +422,7 @@
         <item name="message_received_background_color">@color/ocean_dark_4</item>
         <item name="message_received_text_color">@color/ocean_dark_7</item>
         <item name="message_sent_background_color">?colorAccent</item>
-        <item name="message_sent_text_color">@color/ocean_dark_0</item>
+        <item name="message_sent_text_color">@color/white</item>
         <item name="message_status_color">@color/ocean_dark_5</item>
         <item name="input_bar_text_hint">@color/ocean_dark_5</item>
         <item name="input_bar_text_user">@color/ocean_dark_7</item>
@@ -504,13 +500,13 @@
         <item name="conversationMenuSearchBackgroundColor">@color/ocean_light_7</item>
 
         <item name="unreadIndicatorBackgroundColor">?colorAccent</item>
-        <item name="unreadIndicatorTextColor">@color/ocean_light_1</item>
+        <item name="unreadIndicatorTextColor">@color/white</item>
 
         <!-- Conversation -->
         <item name="message_received_background_color">@color/ocean_light_4</item>
         <item name="message_received_text_color">@color/ocean_light_1</item>
         <item name="message_sent_background_color">?colorAccent</item>
-        <item name="message_sent_text_color">@color/ocean_light_1</item>
+        <item name="message_sent_text_color">@color/white</item>
         <item name="message_status_color">@color/ocean_light_2</item>
         <item name="input_bar_text_hint">@color/ocean_light_2</item>
         <item name="input_bar_text_user">@color/ocean_light_1</item>
@@ -527,10 +523,6 @@
         <item name="conversation_unread_background_color">@color/ocean_light_5</item>
         <item name="conversation_pinned_icon_color">?android:textColorSecondary</item>
         <item name="message_selected">@color/ocean_light_5</item>
-        <!-- Glass redesign -->
-        <item name="glassFill">#8CFFFFFF</item>
-        <item name="glassFillStrong">#C7FFFFFF</item>
-        <item name="glassStroke">#1A000000</item>
     </style>
 
     <!-- For testing / XML rendering -->
@@ -584,7 +576,7 @@
         <item name="conversation_unread_background_color">@color/classic_dark_1</item>
         <item name="conversation_pinned_icon_color">?android:textColorSecondary</item>
         <item name="unreadIndicatorBackgroundColor">?colorAccent</item>
-        <item name="unreadIndicatorTextColor">@color/classic_dark_0</item>
+        <item name="unreadIndicatorTextColor">@color/white</item>
 
         <!-- New conversation button -->
         <item name="conversation_menu_background_color">@color/classic_dark_1</item>
@@ -594,7 +586,7 @@
         <item name="message_received_background_color">@color/classic_dark_2</item>
         <item name="message_received_text_color">@color/classic_dark_6</item>
         <item name="message_sent_background_color">?colorAccent</item>
-        <item name="message_sent_text_color">@color/classic_dark_0</item>
+        <item name="message_sent_text_color">@color/white</item>
         <item name="message_status_color">@color/classic_dark_5</item>
         <item name="input_bar_text_hint">@color/classic_dark_5</item>
         <item name="input_bar_text_user">@color/classic_dark_6</item>
@@ -611,24 +603,36 @@
     </style>
 
     <style name="PrimaryGreen">
+        <item name="message_sent_text_color">@color/black</item>
+        <item name="unreadIndicatorTextColor">@color/black</item>
         <item name="colorAccent">@color/accent_green</item>
     </style>
     <style name="PrimaryBlue">
         <item name="colorAccent">@color/accent_blue</item>
     </style>
     <style name="PrimaryPurple">
+        <item name="message_sent_text_color">@color/black</item>
+        <item name="unreadIndicatorTextColor">@color/black</item>
         <item name="colorAccent">@color/accent_purple</item>
     </style>
     <style name="PrimaryPink">
+        <item name="message_sent_text_color">@color/black</item>
+        <item name="unreadIndicatorTextColor">@color/black</item>
         <item name="colorAccent">@color/accent_pink</item>
     </style>
     <style name="PrimaryRed">
+        <item name="message_sent_text_color">@color/black</item>
+        <item name="unreadIndicatorTextColor">@color/black</item>
         <item name="colorAccent">@color/accent_red</item>
     </style>
     <style name="PrimaryOrange">
+        <item name="message_sent_text_color">@color/black</item>
+        <item name="unreadIndicatorTextColor">@color/black</item>
         <item name="colorAccent">@color/accent_orange</item>
     </style>
     <style name="PrimaryYellow">
+        <item name="message_sent_text_color">@color/black</item>
+        <item name="unreadIndicatorTextColor">@color/black</item>
         <item name="colorAccent">@color/accent_yellow</item>
     </style>
 

@@ -3,19 +3,20 @@ package org.thoughtcrime.securesms.ui.theme
 import androidx.compose.ui.graphics.Color
 
 val classicDark0 = Color.Black
-val classicDark1 = Color(0xff1B1B1B)
-val classicDark2 = Color(0xff2D2D2D)
-val classicDark3 = Color(0xff414141)
-val classicDark4 = Color(0xff767676)
-val classicDark5 = Color(0xffA1A2A1)
+// iMessage redesign: iOS system grays
+val classicDark1 = Color(0xff1C1C1E)
+val classicDark2 = Color(0xff2C2C2E)
+val classicDark3 = Color(0xff38383A)
+val classicDark4 = Color(0xff636366)
+val classicDark5 = Color(0xff8E8E93)
 val classicDark6 = Color.White
 
 val classicLight0 = Color.Black
-val classicLight1 = Color(0xff6D6D6D)
-val classicLight2 = Color(0xffA1A2A1)
-val classicLight3 = Color(0xffDFDFDF)
-val classicLight4 = Color(0xffF0F0F0)
-val classicLight5 = Color(0xffF9F9F9)
+val classicLight1 = Color(0xff6C6C70)
+val classicLight2 = Color(0xffAEAEB2)
+val classicLight3 = Color(0xffC6C6C8)
+val classicLight4 = Color(0xffE9E9EB)
+val classicLight5 = Color(0xffF2F2F7)
 val classicLight6 = Color.White
 
 val oceanDark0 = Color.Black
@@ -37,7 +38,8 @@ val oceanLight6 = Color(0xffECFAFB)
 val oceanLight7 = Color(0xffFCFFFF)
 
 val primaryGreen = Color(0xFF31F196)
-val primaryBlue = Color(0xFF57C9FA)
+// iMessage blue
+val primaryBlue = Color(0xFF0A84FF)
 val primaryPurple = Color(0xFFC993FF)
 val primaryPink = Color(0xFFFF95EF)
 val primaryRed = Color(0xFFFF9C8E)

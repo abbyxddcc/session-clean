@@ -11,6 +11,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 
@@ -37,6 +38,9 @@ interface ThemeColors {
     val textOnAccent: Color
     val accentText: Color
 }
+
+/** Readable content colour on top of this colour: white on dark/saturated fills, black on bright ones. */
+fun Color.contentColor(): Color = if (luminance() > 0.5f) Color.Black else Color.White
 
 // extra functions and properties that work for all themes
 val ThemeColors.textSelectionColors
@@ -110,7 +114,7 @@ fun accentTextButtonColors() = ButtonDefaults.buttonColors(
 )
 
 // Our themes
-data class ClassicDark(override val accent: Color = primaryGreen) : ThemeColors {
+data class ClassicDark(override val accent: Color = primaryBlue) : ThemeColors {
     override val isLight = false
     override val danger = dangerDark
     override val warning = primaryOrange
@@ -122,17 +126,17 @@ data class ClassicDark(override val accent: Color = primaryGreen) : ThemeColors 
     override val text = classicDark6
     override val textSecondary = classicDark5
     override val borders = classicDark3
-    override val textBubbleSent = classicDark0
+    override val textBubbleSent = accent.contentColor()
     override val backgroundBubbleReceived = classicDark2
     override val textBubbleReceived = classicDark6
     override val qrCodeContent = background
     override val qrCodeBackground = text
-    override val textOnAccent = Color.Black
+    override val textOnAccent = accent.contentColor()
     override val accentText = accent
     override val textAlert: Color = classicDark0
 }
 
-data class ClassicLight(override val accent: Color = primaryGreen) : ThemeColors {
+data class ClassicLight(override val accent: Color = primaryBlue) : ThemeColors {
     override val isLight = true
     override val danger = dangerLight
     override val warning = rust
@@ -144,12 +148,12 @@ data class ClassicLight(override val accent: Color = primaryGreen) : ThemeColors
     override val text = classicLight0
     override val textSecondary = classicLight1
     override val borders = classicLight3
-    override val textBubbleSent = classicLight0
+    override val textBubbleSent = accent.contentColor()
     override val backgroundBubbleReceived = classicLight4
     override val textBubbleReceived = classicLight0
     override val qrCodeContent = text
     override val qrCodeBackground = backgroundSecondary
-    override val textOnAccent = Color.Black
+    override val textOnAccent = accent.contentColor()
     override val accentText = text
     override val textAlert: Color = classicLight0
 }
@@ -166,12 +170,12 @@ data class OceanDark(override val accent: Color = primaryBlue) : ThemeColors {
     override val text = oceanDark7
     override val textSecondary = oceanDark5
     override val borders = oceanDark4
-    override val textBubbleSent = oceanDark0
+    override val textBubbleSent = accent.contentColor()
     override val backgroundBubbleReceived = oceanDark4
     override val textBubbleReceived = oceanDark7
     override val qrCodeContent = background
     override val qrCodeBackground = text
-    override val textOnAccent = Color.Black
+    override val textOnAccent = accent.contentColor()
     override val accentText = accent
     override val textAlert: Color = oceanDark0
 }
@@ -188,12 +192,12 @@ data class OceanLight(override val accent: Color = primaryBlue) : ThemeColors {
     override val text = oceanLight1
     override val textSecondary = oceanLight2
     override val borders = oceanLight3
-    override val textBubbleSent = oceanLight1
+    override val textBubbleSent = accent.contentColor()
     override val backgroundBubbleReceived = oceanLight4
     override val textBubbleReceived = oceanLight1
     override val qrCodeContent = text
     override val qrCodeBackground = backgroundSecondary
-    override val textOnAccent = Color.Black
+    override val textOnAccent = accent.contentColor()
     override val accentText = text
     override val textAlert: Color = oceanLight0
 }

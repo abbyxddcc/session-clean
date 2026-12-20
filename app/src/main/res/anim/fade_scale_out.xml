@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Glass redesign: the screen behind recedes softly -->
+<!-- iMessage redesign: the screen behind a sheet recedes, like iOS -->
 <set
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:interpolator="@android:interpolator/fast_out_slow_in">

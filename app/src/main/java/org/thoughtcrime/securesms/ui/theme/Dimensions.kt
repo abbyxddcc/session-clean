@@ -43,7 +43,7 @@ data class Dimensions(
     val iconXXLarge: Dp = 90.dp,
     val iconXXLargeAvatar: Dp = 190.dp,
 
-    // Glass redesign: rounder, softer shapes
+    // iMessage redesign: rounder, iOS-like shapes
     val shapeXXSmall : Dp = 8.dp,
     val shapeExtraSmall: Dp = 12.dp,
     val shapeSmall: Dp = 18.dp,

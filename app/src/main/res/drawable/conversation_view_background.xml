@@ -1,23 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Glass redesign: frosted card for a conversation in the home list -->
+<!-- iMessage redesign: plain row that greys out while pressed -->
 <ripple
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="@color/glass_ripple">
+    android:color="?android:colorControlHighlight">
 
     <item android:id="@android:id/mask">
-        <shape android:shape="rectangle">
-            <corners android:radius="@dimen/glass_card_radius" />
-            <solid android:color="@android:color/white" />
-        </shape>
-    </item>
-
-    <item>
-        <shape android:shape="rectangle">
-            <corners android:radius="@dimen/glass_card_radius" />
-            <solid android:color="?glassFill" />
-            <stroke
-                android:width="@dimen/glass_stroke_width"
-                android:color="?glassStroke" />
-        </shape>
+        <color android:color="@android:color/white" />
     </item>
 </ripple>

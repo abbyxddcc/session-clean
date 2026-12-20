@@ -9,7 +9,7 @@
     <color name="cell_selected">#0C0C0C</color>
 
     <color name="accent_green">#ff31F196</color>
-    <color name="accent_blue">#ff57C9FA</color>
+    <color name="accent_blue">#ff0A84FF</color> <!-- iMessage blue -->
     <color name="accent_purple">#ffC993FF</color>
     <color name="accent_pink">#ffFF95EF</color>
     <color name="accent_red">#ffFF9C8E</color>
@@ -75,19 +75,19 @@
     <color name="signal_button_secondary_text_disabled">@color/core_grey_45</color>
 
     <color name="classic_dark_0">#000000</color>
-    <color name="classic_dark_1">#1B1B1B</color>
-    <color name="classic_dark_2">#2D2D2D</color>
-    <color name="classic_dark_3">#414141</color>
-    <color name="classic_dark_4">#767676</color>
-    <color name="classic_dark_5">#A1A2A1</color>
+    <color name="classic_dark_1">#1C1C1E</color>
+    <color name="classic_dark_2">#2C2C2E</color>
+    <color name="classic_dark_3">#38383A</color>
+    <color name="classic_dark_4">#636366</color>
+    <color name="classic_dark_5">#8E8E93</color>
     <color name="classic_dark_6">#FFFFFF</color>
 
     <color name="classic_light_0">#000000</color>
-    <color name="classic_light_1">#6D6D6D</color>
-    <color name="classic_light_2">#A1A2A1</color>
-    <color name="classic_light_3">#DFDFDF</color>
-    <color name="classic_light_4">#F0F0F0</color>
-    <color name="classic_light_5">#F9F9F9</color>
+    <color name="classic_light_1">#6C6C70</color>
+    <color name="classic_light_2">#AEAEB2</color>
+    <color name="classic_light_3">#C6C6C8</color>
+    <color name="classic_light_4">#E9E9EB</color>
+    <color name="classic_light_5">#F2F2F7</color>
     <color name="classic_light_6">#FFFFFF</color>
 
     <color name="ocean_dark_0">#000000</color>

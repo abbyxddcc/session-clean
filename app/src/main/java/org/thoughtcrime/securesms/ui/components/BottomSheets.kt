@@ -61,7 +61,7 @@ fun BaseBottomSheet(
         modifier = modifier,
         onDismissRequest = onDismissRequest,
         sheetState = sheetState,
-        // Glass redesign: rounder sheet corners
+        // iMessage redesign: rounder sheet corners, like iOS sheets
         shape = RoundedCornerShape(
             topStart = LocalDimensions.current.shapeMedium + LocalDimensions.current.xxxsSpacing,
             topEnd = LocalDimensions.current.shapeMedium + LocalDimensions.current.xxxsSpacing

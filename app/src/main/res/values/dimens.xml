@@ -89,10 +89,10 @@
     <dimen name="small_radial_size">26dp</dimen>
 
 
-    <!-- Glass redesign -->
-    <dimen name="glass_card_radius">22dp</dimen>
-    <dimen name="glass_bar_radius">26dp</dimen>
-    <dimen name="glass_screen_margin">12dp</dimen>
-    <dimen name="glass_card_gap">4dp</dimen>
-    <dimen name="glass_stroke_width">1dp</dimen>
+    <!-- iMessage redesign -->
+    <dimen name="imessage_large_title_size">34sp</dimen>
+    <dimen name="imessage_name_size">17sp</dimen>
+    <dimen name="imessage_secondary_size">15sp</dimen>
+    <dimen name="imessage_unread_dot">10dp</dimen>
+    <dimen name="imessage_input_radius">18dp</dimen>
 </resources>

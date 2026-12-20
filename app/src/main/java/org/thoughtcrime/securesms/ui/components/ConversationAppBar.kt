@@ -34,6 +34,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -91,30 +92,75 @@ fun ConversationAppBar(
                 false -> {
                     val pagerState = rememberPagerState(pageCount = { data.pagerData.size })
 
+                    // iMessage redesign: contact photo centred above the name, blue controls
+                    val barHeight = when {
+                        data.showAvatar && data.pagerData.isNotEmpty() -> 104.dp
+                        data.showAvatar -> 82.dp
+                        else -> TopAppBarDefaults.TopAppBarExpandedHeight
+                    }
+
                     CenterAlignedTopAppBar(
+                        expandedHeight = barHeight,
                         title = {
                             Column(
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
-                                var titleModifier: Modifier = Modifier
-                                // we want the title to also open the UCS, but we will follow
-                                // the logic for the avatar, so if the avatar isn't showing,
-                                // do not apply the onClick
-                                if(data.showAvatar) {
-                                    titleModifier = titleModifier.clickable{ onAvatarPressed() }
+                                // the photo and the name both open the conversation settings,
+                                // following the same rule as before for when the avatar is shown
+                                val openSettings: Modifier = if (data.showAvatar) {
+                                    Modifier.clickable(
+                                        interactionSource = remember { MutableInteractionSource() },
+                                        indication = null,
+                                        onClick = onAvatarPressed
+                                    )
+                                } else Modifier
+
+                                if (data.showAvatar) {
+                                    Avatar(
+                                        modifier = Modifier
+                                            .qaTag(R.string.qa_conversation_avatar)
+                                            .then(openSettings),
+                                        size = LocalDimensions.current.iconLargeAvatar,
+                                        data = data.avatarUIData
+                                    )
+
+                                    Spacer(modifier = Modifier.height(LocalDimensions.current.tinySpacing))
                                 }
 
-                                ProBadgeText(
-                                    modifier = titleModifier.qaTag(R.string.AccessibilityId_conversationTitle),
-                                    text = data.title,
-                                    showBadge = data.showProBadge,
-                                    // The shared `pro-badge-icon` is on every badge in the app, and the
-                                    // name text beside it renders unconditionally — so a test reaching
-                                    // this badge by traversing to the *text* would pass whether or not
-                                    // the badge was shown. This id addresses the badge itself, which is
-                                    // the thing worth asserting.
-                                    badgeQaTag = R.string.qa_conversation_header_pro_badge
-                                )
+                                Row(
+                                    modifier = openSettings,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    ProBadgeText(
+                                        modifier = Modifier
+                                            .weight(1f, fill = false)
+                                            .qaTag(R.string.AccessibilityId_conversationTitle),
+                                        text = data.title,
+                                        textStyle = if (data.showAvatar) {
+                                            LocalType.current.small.copy(color = LocalColors.current.text)
+                                        } else {
+                                            LocalType.current.h5.copy(color = LocalColors.current.text)
+                                        },
+                                        showBadge = data.showProBadge,
+                                        // The shared `pro-badge-icon` is on every badge in the app, and the
+                                        // name text beside it renders unconditionally — so a test reaching
+                                        // this badge by traversing to the *text* would pass whether or not
+                                        // the badge was shown. This id addresses the badge itself, which is
+                                        // the thing worth asserting.
+                                        badgeQaTag = R.string.qa_conversation_header_pro_badge
+                                    )
+
+                                    if (data.showAvatar) {
+                                        Icon(
+                                            painter = painterResource(id = R.drawable.ic_chevron_right),
+                                            contentDescription = null,
+                                            tint = LocalColors.current.textSecondary,
+                                            modifier = Modifier
+                                                .padding(start = 2.dp)
+                                                .size(10.dp)
+                                        )
+                                    }
+                                }
 
                                 if (data.pagerData.isNotEmpty()) {
                                     // Settings content pager
@@ -158,36 +204,16 @@ fun ConversationAppBar(
                                     Icon(
                                         painter = painterResource(id = R.drawable.ic_phone),
                                         contentDescription = stringResource(id = R.string.AccessibilityId_call),
-                                        tint = LocalColors.current.text,
+                                        tint = LocalColors.current.accent,
                                         modifier = Modifier.size(LocalDimensions.current.iconMedium)
                                     )
                                 }
                             }
-
-                            // Avatar
-                            if (data.showAvatar) {
-                                Avatar(
-                                    modifier = Modifier
-                                        .qaTag(R.string.qa_conversation_avatar)
-                                        .padding(
-                                            start = if (data.showCall) 0.dp else LocalDimensions.current.xsSpacing,
-                                            end = LocalDimensions.current.xsSpacing
-                                        )
-                                        .clickable(
-                                            interactionSource = remember { MutableInteractionSource() },
-                                            indication = ripple(
-                                                bounded = false,
-                                                radius = LocalDimensions.current.iconLargeAvatar / 2
-                                            ),
-                                            onClick = onAvatarPressed
-                                        ),
-                                    size = LocalDimensions.current.iconLargeAvatar,
-                                    data = data.avatarUIData
-                                )
-                            }
                         },
-                        // Glass redesign: translucent bar so the aurora glows through
-                        colors = appBarColors(LocalColors.current.background.copy(alpha = 0.55f))
+                        colors = appBarColors(LocalColors.current.background.copy(alpha = 0.94f)).copy(
+                            navigationIconContentColor = LocalColors.current.accent,
+                            actionIconContentColor = LocalColors.current.accent
+                        )
                     )
                 }
 

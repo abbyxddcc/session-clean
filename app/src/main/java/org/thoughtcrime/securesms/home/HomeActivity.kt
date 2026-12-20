@@ -1,7 +1,6 @@
 package org.thoughtcrime.securesms.home
 
 import android.Manifest
-import android.view.animation.OvershootInterpolator
 import android.app.NotificationManager
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -75,7 +74,6 @@ import org.thoughtcrime.securesms.audio.model.AudioPlaybackState
 import org.thoughtcrime.securesms.conversation.v2.ConversationActivityV2
 import org.thoughtcrime.securesms.conversation.v2.messages.MessageFormatter
 import org.thoughtcrime.securesms.conversation.v3.ConversationActivityV3
-import org.thoughtcrime.securesms.ui.glass.applyAuroraWindowBackground
 import org.thoughtcrime.securesms.conversation.v3.settings.notification.NotificationSettingsActivity
 import org.thoughtcrime.securesms.crypto.IdentityKeyUtil
 import org.thoughtcrime.securesms.database.GroupDatabase
@@ -262,8 +260,6 @@ class HomeActivity : ScreenLockActionBarActivity(),
         // Set content view
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        // Glass redesign: ambient aurora behind the frosted UI
-        applyAuroraWindowBackground()
         // Set custom toolbar
         setSupportActionBar(binding.toolbar)
         // Set up toolbar buttons
@@ -469,20 +465,6 @@ class HomeActivity : ScreenLockActionBarActivity(),
 
         // Set up new conversation button
         binding.newConversationButton.setOnClickListener { showStartConversation() }
-        if (savedInstanceState == null) {
-            // Glass redesign: the button pops in with a gentle overshoot
-            binding.newConversationButton.apply {
-                scaleX = 0f
-                scaleY = 0f
-                animate()
-                    .scaleX(1f)
-                    .scaleY(1f)
-                    .setStartDelay(220L)
-                    .setDuration(480L)
-                    .setInterpolator(OvershootInterpolator(1.8f))
-                    .start()
-            }
-        }
 
         // subscribe to outdated config updates, this should be removed after long enough time for device migration
         lifecycleScope.launch {

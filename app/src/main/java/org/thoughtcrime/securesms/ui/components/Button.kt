@@ -75,12 +75,12 @@ fun Button(
     contentPadding: PaddingValues = type.contentPadding,
     content: @Composable RowScope.() -> Unit
 ) {
-    // Glass redesign: buttons sink slightly while pressed and spring back on release
+    // iMessage redesign: buttons dim while pressed, like iOS
     val pressed by interactionSource.collectIsPressedAsState()
-    val pressScale by animateFloatAsState(
-        targetValue = if (pressed && enabled) 0.95f else 1f,
-        animationSpec = spring(dampingRatio = 0.55f, stiffness = 700f),
-        label = "buttonPressScale"
+    val pressAlpha by animateFloatAsState(
+        targetValue = if (pressed && enabled) 0.55f else 1f,
+        animationSpec = spring(stiffness = 1500f),
+        label = "buttonPressAlpha"
     )
 
     style.applyButtonConstraints {
@@ -88,8 +88,7 @@ fun Button(
             onClick = onClick,
             modifier = modifier
                 .graphicsLayer {
-                    scaleX = pressScale
-                    scaleY = pressScale
+                    alpha = pressAlpha
                 }
                 .heightIn(min = style.minHeight)
                 .defaultMinSize(minWidth = minWidth),

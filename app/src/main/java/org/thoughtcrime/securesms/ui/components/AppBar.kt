@@ -193,7 +193,8 @@ fun AppBarBackIcon(onBack: () -> Unit) {
     ) {
         Icon(
             painter = painterResource(id = R.drawable.ic_chevron_left),
-            tint = LocalColors.current.text,
+            // iMessage redesign: blue back chevron, like iOS
+            tint = LocalColors.current.accent,
             contentDescription = null
         )
     }

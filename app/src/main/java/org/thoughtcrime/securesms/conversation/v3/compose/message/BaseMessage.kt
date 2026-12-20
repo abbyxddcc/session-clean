@@ -60,9 +60,6 @@ import org.thoughtcrime.securesms.ui.theme.LocalType
 import org.thoughtcrime.securesms.ui.theme.PreviewTheme
 import org.thoughtcrime.securesms.ui.theme.SessionColorsParameterProvider
 import org.thoughtcrime.securesms.ui.theme.ThemeColors
-import org.thoughtcrime.securesms.ui.theme.accentGradient
-import org.thoughtcrime.securesms.ui.theme.glassEdge
-import org.thoughtcrime.securesms.ui.theme.glassSurface
 import org.thoughtcrime.securesms.ui.theme.bold
 import org.thoughtcrime.securesms.ui.theme.primaryBlue
 import org.thoughtcrime.securesms.util.AvatarUIData
@@ -395,20 +392,11 @@ fun MessageBubble(
     content: @Composable () -> Unit = {}
 ) {
     val shape = RoundedCornerShape(LocalDimensions.current.messageCornerRadius)
-    // Glass redesign: accent gradient for our own messages, frosted glass for the others
-    val surface = if (outgoing) {
-        Modifier.background(brush = accentGradient(color), shape = shape)
-    } else {
-        Modifier.glassSurface(
-            shape = shape,
-            fill = color.copy(alpha = color.alpha * 0.82f),
-            edge = LocalColors.current.glassEdge
-        )
-    }
 
+    // iMessage redesign: flat blue / grey bubbles
     Box(
         modifier = modifier
-            .then(surface)
+            .background(color = color, shape = shape)
             .clip(shape = shape)
     ) {
         content()

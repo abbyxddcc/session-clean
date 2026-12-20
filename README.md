@@ -1,7 +1,9 @@
-> **Session Glass** — an unofficial fork of Session Android with a modernised "glass" interface:
-> aurora backgrounds, frosted cards and composer, gradient message bubbles, rounder shapes and
-> smoother animations. The messaging, networking and encryption code is unchanged from upstream.
-> Not affiliated with the Session Technology Foundation. Licensed under the GPLv3 like the original.
+> **Session Glass** — an unofficial fork of Session Android restyled after Apple's iMessage:
+> iOS system colours and iMessage blue, bubbles with tails, a Messages-style conversation list,
+> a centred contact header, a rounded message field, the Inter typeface and iOS-like transitions.
+> The messaging, networking and encryption code is unchanged from upstream.
+> Not affiliated with the Session Technology Foundation or Apple. Licensed under the GPLv3 like
+> the original; Inter is distributed under the SIL Open Font License (see third_party_licenses).
 >
 > The `Build Session Glass APK` GitHub Actions workflow builds an APK that installs next to the
 > official app (`network.loki.messenger.fork`).

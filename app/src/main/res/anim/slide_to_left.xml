@@ -1,18 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Glass redesign: material "shared axis" forward transition (outgoing screen) -->
+<!-- iMessage redesign: iOS push, the previous screen drifts left and dims -->
 <set xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shareInterpolator="false">
+    android:duration="350"
+    android:interpolator="@android:interpolator/decelerate_cubic">
 
     <translate
-        android:duration="340"
         android:fromXDelta="0%"
-        android:interpolator="@android:interpolator/fast_out_slow_in"
-        android:toXDelta="-12%" />
+        android:toXDelta="-30%" />
 
     <alpha
-        android:duration="110"
         android:fromAlpha="1.0"
-        android:interpolator="@android:interpolator/fast_out_linear_in"
-        android:toAlpha="0.0" />
+        android:toAlpha="0.6" />
 
 </set>

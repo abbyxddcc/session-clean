@@ -33,7 +33,7 @@ object UnreadStylingHelper {
     }
 
     fun getAccentBackground(context: Context) : Drawable {
-        // Glass redesign: a soft rounded pill instead of a hard edge line
+        // iMessage redesign: round unread dot
         return GradientDrawable().apply {
             shape = GradientDrawable.RECTANGLE
             cornerRadius = context.resources.displayMetrics.density * 100f

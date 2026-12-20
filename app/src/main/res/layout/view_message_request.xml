@@ -5,11 +5,8 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:contentDescription="@string/AccessibilityId_messageRequestsNew"
-    android:layout_marginHorizontal="@dimen/glass_screen_margin"
-    android:layout_marginVertical="@dimen/glass_card_gap"
     android:gravity="center_vertical"
-    android:orientation="horizontal"
-    android:stateListAnimator="@animator/glass_press_scale">
+    android:orientation="horizontal">
 
     <View
         android:id="@+id/accentView"

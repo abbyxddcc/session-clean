@@ -96,10 +96,9 @@ fun String.getThemeStyle(): Int = when (this) {
 }
 
 @StyleRes
-fun Int.getDefaultAccentColor(): Int = when (this) {
-    R.style.Ocean_Dark, R.style.Ocean_Light -> R.style.PrimaryBlue
-    else -> R.style.PrimaryGreen
-}
+// iMessage redesign: every theme defaults to the iMessage blue accent
+@Suppress("UnusedReceiverParameter")
+fun Int.getDefaultAccentColor(): Int = R.style.PrimaryBlue
 
 data class ThemeState (
     @StyleRes val theme: Int,
